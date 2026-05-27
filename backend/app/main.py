@@ -11,6 +11,7 @@ from app.api.audit import router as audit_router
 from app.api.risk_rules import router as risk_rules_router
 from app.api.mcp_manage import router as mcp_manage_router
 from app.api.security_policy import router as security_policy_router
+from app.api.session import router as session_router
 from app.websocket.monitor_ws import router as monitor_router
 
 
@@ -44,6 +45,7 @@ app.include_router(audit_router)
 app.include_router(risk_rules_router)
 app.include_router(mcp_manage_router)
 app.include_router(security_policy_router)
+app.include_router(session_router)
 app.include_router(monitor_router)
 
 

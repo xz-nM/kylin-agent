@@ -11,7 +11,8 @@ from app.tools.service_tool import (
     start_service,
     stop_service,
     restart_service,
-    get_zombie_processes
+    get_zombie_processes,
+    get_anomaly_processes
 )
 from app.tools.log_tool import (
     query_journalctl,
@@ -85,6 +86,12 @@ BUILTIN_TOOLS = {
     "get_zombie_processes": {
         "func": get_zombie_processes,
         "description": "检测系统中的僵尸进程",
+        "risk_level": "low",
+        "category": "monitor"
+    },
+    "get_anomaly_processes": {
+        "func": get_anomaly_processes,
+        "description": "检测异常进程（CPU或内存占用异常高的进程）",
         "risk_level": "low",
         "category": "monitor"
     },
